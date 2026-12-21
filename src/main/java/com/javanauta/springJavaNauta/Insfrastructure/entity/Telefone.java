@@ -11,13 +11,13 @@ import lombok.Setter;
 public class Telefone {
 
     @Id
-    @GeneratedValue (strategy = GenerationType.IDENTITY)
+    @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
 
     @Column(nullable = false, length = 10)
     private String numero;
 
-    @Column (nullable = false, length = 3)
+    @Column(nullable = false, length = 3)
     private String ddd;
 
 

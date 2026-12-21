@@ -4,19 +4,21 @@ import com.javanauta.springJavaNauta.Insfrastructure.entity.Usuario;
 import com.javanauta.springJavaNauta.Insfrastructure.exception.ConflictException;
 import com.javanauta.springJavaNauta.Insfrastructure.repository.UsuarioRepository;
 import lombok.RequiredArgsConstructor;
+import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.stereotype.Service;
 
 @Service
 @RequiredArgsConstructor
-public class UsuarioService{
+public class UsuarioService {
 
     private final UsuarioRepository usuarioRepository;
+    private final PasswordEncoder passwordEncoder;
 
-    public Usuario salvaUsuario (Usuario usuario) {
+    public Usuario salvaUsuario(Usuario usuario) {
 
         try {
             if (!verificaEmailExits(usuario.getEmail())) {
-
+                usuario.setSenha((passwordEncoder.encode(usuario.getSenha())));
                 return usuarioRepository.save(usuario);
             }
         } catch (ConflictException e) {
@@ -26,7 +28,7 @@ public class UsuarioService{
         return usuario;
     }
 
-    public boolean verificaEmailExits (String email){
+    public boolean verificaEmailExits(String email) {
         return usuarioRepository.existsByEmail(email);
     }
 }

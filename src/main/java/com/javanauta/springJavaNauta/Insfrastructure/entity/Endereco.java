@@ -10,7 +10,7 @@ import lombok.Setter;
 @Table
 public class Endereco {
     @Id
-    @GeneratedValue (strategy = GenerationType.IDENTITY)
+    @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
 
     @Column(nullable = false)
@@ -22,13 +22,13 @@ public class Endereco {
     @Column(nullable = false, length = 16)
     private String bairro;
 
-    @Column (nullable = false, length = 30)
+    @Column(nullable = false, length = 30)
     private String cidade;
 
-    @Column (nullable = false, length = 2)
+    @Column(nullable = false, length = 2)
     private String estado;
 
-    @Column (nullable = false)
+    @Column(nullable = false)
     private String complemento;
 
 
